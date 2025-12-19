@@ -1,0 +1,28 @@
+import React from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+
+const ComparisonChart = ({ results }) => {
+    if (!results || results.length === 0) return null;
+
+    return (
+        <div className="mt-8 bg-white p-6 rounded-lg shadow-md border border-gray-100 h-80">
+            <h4 className="text-lg font-semibold text-gray-800 mb-4">Algorithm Comparison</h4>
+            <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                    data={results}
+                    margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+                >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="algorithm" />
+                    <YAxis />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey="faults" fill="#EF4444" name="Page Faults" />
+                    <Bar dataKey="hit_ratio" fill="#10B981" name="Hit Ratio" />
+                </BarChart>
+            </ResponsiveContainer>
+        </div>
+    );
+};
+
+export default ComparisonChart;
